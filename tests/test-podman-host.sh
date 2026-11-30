@@ -21,8 +21,8 @@ test_podman_host() {
 ### Test podman-host exec
 
 mock_podman_host_exec() {
-    if match sh @ ; then
-        # flatpak-spawn --host sh -c "$script" - "$@"
+    if match bash @ ; then
+        # flatpak-spawn --host bash -c "$script" - "$@"
         #
         # Where $script builds and executes a 'podman exec' command
         # line.

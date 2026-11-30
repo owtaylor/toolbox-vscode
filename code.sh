@@ -133,9 +133,16 @@ while [ "$arg_index" -lt "${#args[@]}" ] ; do
             add_new_window=false
             copy_arg
             ;;
-        # Other string arguments that expect another parameter - as of 2021-03-11
+        # Other string arguments that expect another parameter - as of 2026-12-01.
+        # Options that only older versions accept are kept, since they do no harm.
+        --add-mcp | \
+        --agent-plugins-dir | \
+        --agents-extensions-dir | \
+        --agents-user-data-dir | \
         --builtin-extensions-dir | \
         --category | \
+        --continueOn | \
+        --crash-reporter-directory | \
         --crash-reporter-id | \
         --debugBrkPluginHost | \
         --debugBrkSearch | \
@@ -145,46 +152,75 @@ while [ "$arg_index" -lt "${#args[@]}" ] ; do
         --disable-extension | \
         --disableExtensions | \
         --driver | \
+        --editSessionId | \
         --enable-proposed-api | \
+        --enable-tracing | \
         --export-default-configuration | \
+        --export-default-keybindings | \
+        --export-policy-data | \
+        --extensionDevelopmentKind | \
         --extensionDevelopmentPath | \
+        --extensionEnvironment | \
         --extensionHomePath | \
         --extensionTestsPath | \
+        --extensions-dir | \
         --extensions-download-dir | \
         --force-device-scale-factor | \
         --inspect | \
+        --inspect-agenthost | \
         --inspect-brk | \
+        --inspect-brk-agenthost | \
         --inspect-brk-extensions | \
+        --inspect-brk-ptyhost | \
         --inspect-brk-search | \
+        --inspect-brk-sharedprocess | \
         --inspect-extensions | \
+        --inspect-ptyhost | \
         --inspect-search | \
+        --inspect-sharedprocess | \
         --install-builtin-extension | \
         --install-extension | \
         --install-source | \
         --js-flags | \
         --locale | \
         --locate-extension | \
+        --locate-shell-integration-path | \
         --log | \
         --log-net-log | \
         --logsPath | \
         --max-memory | \
+        --ozone-platform | \
+        --password-store | \
         --prof-append-timers | \
+        --prof-duration-markers | \
+        --prof-duration-markers-file | \
         --prof-startup-prefix | \
+        --profile | \
         --proxy-bypass-list | \
         --proxy-pac-url | \
         --proxy-server | \
         --remote | \
+        --session-title-base64 | \
+        --shared-data-dir | \
         --sync | \
+        --telemetry-level | \
         --trace-category-filter | \
         --trace-options | \
+        --trace-startup-duration | \
+        --trace-startup-file | \
+        --trace-startup-format | \
         --uninstall-extension | \
+        --unresponsive-sample-interval | \
+        --unresponsive-sample-period | \
         --user-data-dir | \
-        --waitMarkerFilePath)
+        --vmodule | \
+        --waitMarkerFilePath | \
+        --xdg-portal-required-version)
             copy_arg_with_parameter
             ;;
-        --help | \
-        --new-window | \
-        --reuse_window)
+        -h | --help | \
+        -n | --new-window | \
+        -r | --reuse-window)
             add_new_window=false
             copy_arg
             ;;
