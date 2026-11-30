@@ -38,6 +38,29 @@ test_arg_parsing() {
     code --max-memory 4096
     assert_args --max-memory 4096 --new-window
 
+    # Parameters of options added in newer versions of vscode are not paths
+    code --profile Work .
+    assert_args --profile Work /home/testuser
+
+    code --locate-shell-integration-path bash
+    assert_args --locate-shell-integration-path bash --new-window
+
+    code --add-mcp '{"name":"test","command":"test-server"}'
+    assert_args --add-mcp '{"name":"test","command":"test-server"}' --new-window
+
     code --help
     assert_args --help
+
+    code -h
+    assert_args -h
+
+    # Explicit window options shouldn't get --new-window added
+    code --reuse-window
+    assert_args --reuse-window
+
+    code -r
+    assert_args -r
+
+    code -n
+    assert_args -n
 }
